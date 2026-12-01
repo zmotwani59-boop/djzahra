@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Zahra</title>
+<meta name="description" content="DJ Zahra: mixes, live sets, events and bookings.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wordmark">DJ&nbsp;ZAHRA</div>
+  <nav class="pill" aria-label="Main">
+    <a class="nav-item warm" href="#mixes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 C5 14 6 10 9 8 M9 8 C8 5 9 3 11 2 M9 8 C11 6 14 6 16 7 M9 8 C10 11 13 12 15 12 M16 7 C18 6 20 7 21 9"/></svg>
+      <span>Mixes</span>
+    </a>
+    <a class="nav-item warm" href="#live">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="4" r="1.8"/><path d="M9 6 C8 10 7 13 5 16 M9 8 C11 9 13 9 15 8 M15 8 L19 3 M19 3 l1.4 -0.6 M5 16 C7 18 10 19 13 19"/></svg>
+      <span>Live Sets</span>
+    </a>
+    <a class="nav-item warm" href="#about">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C7 16 4 13 4 9.5 C4 6.8 6.2 5 8.6 5 C10.2 5 11.4 5.9 12 7 C12.6 5.9 13.8 5 15.4 5 C17.8 5 20 6.8 20 9.5 C20 13 17 16 12 20 Z"/></svg>
+      <span>About</span>
+    </a>
+    <a class="nav-item cool" href="#events">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="3.6" r="1.8"/><path d="M13 6 C11 8 8 9 5 9 M12 7 C13 10 15 12 18 13 M10 11 C9 14 7 17 4 20 M14 13 C15 16 17 18 20 20"/></svg>
+      <span>Events</span>
+    </a>
+    <a class="nav-item cool" href="#bookings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="4" r="1.8"/><path d="M8 6 C7 9 7 12 9 14 M9 14 C11 16 14 16 16 14 C18 12 18 9 16.5 7 M16.5 7 L18 3 M12 10 C12 12 12 14 11 16 M9 14 C8 17 8 19 9 21"/></svg>
+      <span>Bookings</span>
+    </a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <!-- Stand-in line art (vessels + waves + pulse). Hidden automatically once assets/heart.riv loads. -->
+  <svg class="hero-art" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="vessels" fill="none" stroke-linecap="round">
+      <path class="vessel v1" d="M120 -10 C140 120 300 160 380 240 C430 300 460 330 500 380" stroke="#A6483C" stroke-width="6"/>
+      <path class="vessel v2" d="M300 -10 C320 100 420 180 470 260 C482 300 490 340 500 380" stroke="#C9756B" stroke-width="3"/>
+      <path class="vessel v3" d="M480 -10 C470 90 440 170 462 250 C472 300 490 340 500 380" stroke="#DCA0A0" stroke-width="2.5"/>
+      <path class="vessel v4" d="M680 -10 C672 110 590 200 550 260 C525 305 512 345 500 380" stroke="#4E7FB8" stroke-width="3"/>
+      <path class="vessel v5" d="M860 -10 C840 130 700 180 620 250 C570 300 530 340 500 380" stroke="#6E9CCB" stroke-width="6"/>
+      <g class="twigs" stroke-width="1.4" opacity="0.5">
+        <path d="M180 70 C220 90 250 90 285 80" stroke="#C9756B"/>
+        <path d="M340 170 C370 185 395 185 420 175" stroke="#DCA0A0"/>
+        <path d="M760 90 C730 115 705 120 680 115" stroke="#8FB4DC"/>
+        <path d="M640 190 C615 210 595 215 575 210" stroke="#4E7FB8"/>
+      </g>
+      <g class="flow" stroke="#ffffff" stroke-width="2" opacity="0.85">
+        <path d="M120 -10 C140 120 300 160 380 240 C430 300 460 330 500 380"/>
+        <path d="M860 -10 C840 130 700 180 620 250 C570 300 530 340 500 380"/>
+      </g>
+    </g>
+    <g class="waves" fill="none" stroke-linecap="round">
+      <path d="M-20 425 C150 405 300 448 520 428 C740 408 880 442 1030 420" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <path d="M-20 468 C170 448 330 488 540 468 C750 448 890 482 1030 462" stroke="#F3D9D2" stroke-width="1.6" opacity="0.6"/>
+      <path d="M-20 512 C160 492 340 528 560 510 C760 494 900 524 1030 506" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+      <path d="M-20 552 C180 534 360 566 580 550 C780 536 910 562 1030 546" stroke="#D3E4F2" stroke-width="1.6" opacity="0.6"/>
+    </g>
+    <polyline class="ekg" fill="none" stroke="#A6483C" stroke-width="2" opacity="0.4"
+      points="0,600 160,600 178,600 190,586 202,612 214,566 226,600 400,600 418,600 430,586 442,612 454,566 466,600 640,600 658,600 670,586 682,612 694,566 706,600 880,600 898,600 910,586 922,612 934,566 946,600 1000,600"/>
+  </svg>
+
+  <div class="rive-slot" id="rive-slot">
+    <canvas id="rive-canvas" aria-label="Animated heart artwork"></canvas>
+    <div class="rive-fallback" id="rive-fallback">
+      <img src="assets/logo.png" alt="DJ Zahra anatomical heart logo">
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section id="mixes">
+    <h2>Mixes</h2>
+    <hr>
+    <div class="card">
+      <!-- EDIT: this player streams everything on soundcloud.com/dj_zahra -->
+      <iframe title="DJ Zahra on SoundCloud" width="100%" height="420" scrolling="no" frameborder="no" allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/dj_zahra&amp;color=%23a6483c&amp;auto_play=false&amp;visual=true"></iframe>
+    </div>
+  </section>
+
+  <section id="live">
+    <h2>Live Sets</h2>
+    <hr>
+    <div class="card show">
+      <div class="show-title">Before The Doors Open</div>
+      <div class="show-meta">WGTB &middot; Georgetown radio</div>
+      <div class="show-when">Fridays &middot; 12&ndash;1 PM</div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <hr>
+    <div class="card">
+      <!-- EDIT: your story. Two or three short sentences read best. -->
+      <p>Zahra has been behind the decks since seventh grade. In December 2020 she started
+      DJing Against Disease, and she hosts <em>Before The Doors Open</em> on WGTB, Georgetown&rsquo;s
+      radio station, every Friday from 12 to 1 PM.</p>
+    </div>
+  </section>
+
+  <section id="events">
+    <h2>Events</h2>
+    <hr>
+    <div class="card">
+      <p class="soon">New dates coming soon.</p>
+      <!-- EDIT: add a show like this (copy the two lines, change the text):
+      <div class="event"><span class="when">Fri Jan 9 &middot; 9 PM</span><span class="what">Set at The Venue, DC</span></div>
+      -->
+    </div>
+  </section>
+
+  <section id="bookings">
+    <h2>Bookings</h2>
+    <hr>
+    <div class="card center">
+      <p>For bookings and collaborations:</p>
+      <a class="btn" href="https://soundcloud.com/dj_zahra" target="_blank" rel="noopener">Message on SoundCloud</a>
+      <!-- EDIT: to list a booking email, uncomment this and put your address in (it will be public):
+      <a class="btn ghost" href="mailto:you@example.com">you@example.com</a>
+      -->
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="ekg-foot" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+    <polyline fill="none" stroke="#A6483C" stroke-width="2" opacity="0.45"
+      points="0,32 160,32 178,32 190,18 202,44 214,4 226,32 400,32 418,32 430,18 442,44 454,4 466,32 640,32 658,32 670,18 682,44 694,4 706,32 880,32 898,32 910,18 922,44 934,4 946,32 1000,32"/>
+  </svg>
+  <p>&copy; 2026 DJ Zahra</p>
+</footer>
+
+</body>
+</html>
