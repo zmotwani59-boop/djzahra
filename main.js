@@ -14,7 +14,6 @@
     if (!slot || window.__djzahraInit) return;
     window.__djzahraInit = true;
     initRive(slot);
-    initNav();
   }
 
   window.initSite = initSite;
@@ -60,8 +59,8 @@
       .then(function (res) {
         var source = res[0];
         var map = {
-          tap_mixes: "mixes", tap_livesets: "mixes", tap_about: "about",
-          tap_events: "events", tap_bookings: "bookings", cue_needle: "mixes"
+          tap_mixes: "mixes.html", tap_livesets: "live-sets.html", tap_about: "about.html",
+          tap_events: "events.html", tap_bookings: "bookings.html", cue_needle: "mixes.html"
         };
         var r = new rive.Rive({
           src: source.src,
@@ -85,16 +84,16 @@
             };
             window.addEventListener("scroll", onScroll, { passive: true });
             onScroll();
-            /* Her tap_* triggers scroll the page to the matching section. */
+            /* Her buttons open their own pages. Play a mix (cue_needle) opens Mixes. */
             window.__djzRive = r;
             var inst = r.viewModelInstance;
             if (inst) {
               Object.keys(map).forEach(function (name) {
                 var t = inst.trigger(name);
                 if (t) t.on(function () {
-                  if (window.__djzNoScroll) return; /* test hook */
-                  var el = document.getElementById(map[name]);
-                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  (window.__djzFired = window.__djzFired || []).push(name); /* test hook */
+                  if (window.__djzNoScroll) return;
+                  window.location.href = map[name];
                 });
               });
             }
@@ -110,26 +109,5 @@
       .catch(function () {
         /* no heart.riv yet (or offline): the stand-in artwork simply stays */
       });
-  }
-
-  function initNav() {
-    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-item"));
-    if (!links.length || !("IntersectionObserver" in window)) return;
-    var byHash = {};
-    links.forEach(function (a) {
-      var id = a.getAttribute("href");
-      var sec = id && document.querySelector(id);
-      if (sec) byHash[id] = { link: a, sec: sec };
-    });
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var item = byHash["#" + entry.target.id];
-        if (item && entry.isIntersecting) {
-          links.forEach(function (a) { a.classList.remove("active"); });
-          item.link.classList.add("active");
-        }
-      });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    Object.keys(byHash).forEach(function (k) { observer.observe(byHash[k].sec); });
   }
 })();
