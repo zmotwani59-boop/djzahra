@@ -311,3 +311,38 @@ body.rive-on:not(.past-hero) .wordmark { opacity: 0; }
               linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* ---------- inner pages ---------- */
+a.wordmark { text-decoration: none; }
+.back {
+  display: inline-block;
+  margin-top: 150px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(36, 69, 95, 0.25);
+  padding-bottom: 2px;
+}
+.back:hover { border-bottom-color: var(--oxblood); color: var(--oxblood); }
+.page-section { margin-top: 28px; }
+@media (max-width: 640px) { .back { margin-top: 170px; } }
+
+/* Her artwork's own buttons only react on part of each icon, so transparent links sit over the five icons. */
+.rive-stage { position: relative; width: 100%; height: 100%; }
+.hero:has(.rive-slot.rive-live) .rive-stage {
+  width: min(100vw, calc(100svh * 1.282));
+  height: auto;
+  aspect-ratio: 1000 / 780;
+}
+.hero:has(.rive-slot.rive-live) #rive-canvas { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.rive-links { display: none; }
+.rive-slot.rive-live .rive-links { display: block; }
+.rive-links a {
+  position: absolute;
+  top: 2.5%;
+  width: 17%;
+  height: 19%;
+  border-radius: 18px;
+  z-index: 2;
+}
+.rive-links a:focus-visible { outline: 3px solid var(--oxblood); outline-offset: -3px; }
