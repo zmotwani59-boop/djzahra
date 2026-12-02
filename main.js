@@ -60,7 +60,7 @@
         var source = res[0];
         var map = {
           tap_mixes: "mixes.html", tap_livesets: "live-sets.html", tap_about: "about.html",
-          tap_events: "events.html", tap_bookings: "bookings.html", cue_needle: "mixes.html"
+          tap_events: "events.html", tap_bookings: "bookings.html"
         };
         var r = new rive.Rive({
           src: source.src,
