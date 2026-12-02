@@ -86,11 +86,13 @@
             window.addEventListener("scroll", onScroll, { passive: true });
             onScroll();
             /* Her tap_* triggers scroll the page to the matching section. */
+            window.__djzRive = r;
             var inst = r.viewModelInstance;
             if (inst) {
               Object.keys(map).forEach(function (name) {
                 var t = inst.trigger(name);
                 if (t) t.on(function () {
+                  if (window.__djzNoScroll) return; /* test hook */
                   var el = document.getElementById(map[name]);
                   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
                 });
