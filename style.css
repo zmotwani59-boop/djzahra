@@ -273,4 +273,41 @@ footer p {
 /* When her Rive heart is live it carries its own nav, so the page nav waits until you scroll past it. */
 .pill { transition: opacity 250ms ease; }
 body.rive-on:not(.past-hero) .pill { opacity: 0; pointer-events: none; }
-.hero:has(.rive-slot.rive-live) { padding-top: 72px; }
+
+/* Home page = her Rive artboard, full viewport. Sections below stay reachable by scroll and nav. */
+.hero:has(.rive-slot.rive-live) {
+  padding: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  background: linear-gradient(135deg, #fbf3ea 0%, #f6e5dd 35%, #e7f3ee 70%, #e3edf5 100%);
+}
+.hero:has(.rive-slot.rive-live) .rive-slot {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+}
+body.rive-on:not(.past-hero) .wordmark { opacity: 0; }
+.wordmark { transition: opacity 250ms ease; }
+.hero:has(.rive-slot.rive-live) { margin-top: 0; }
+
+/* Size the canvas to the artboard shape and feather its edges into the page background, so it reads as the whole page. */
+.hero:has(.rive-slot.rive-live) .rive-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero:has(.rive-slot.rive-live) #rive-canvas {
+  position: relative;
+  inset: auto;
+  width: min(100vw, calc(100svh * 1.282));
+  height: auto;
+  aspect-ratio: 1000 / 780;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+              linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
