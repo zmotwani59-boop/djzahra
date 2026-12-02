@@ -349,3 +349,7 @@ a.wordmark { text-decoration: none; }
 
 /* The header is invisible over the heart but sat on top of her icons and ate the clicks. */
 body.rive-on:not(.past-hero) .top { pointer-events: none; }
+
+/* Play a mix is a real link. The vinyl centre is covered so a tap there does nothing. */
+.rive-links a.play-link { top: 88.4%; left: 38.9%; width: 22.1%; height: 7.6%; border-radius: 14px; }
+.rive-links .vinyl-block { position: absolute; left: 42.8%; top: 57%; width: 10%; height: 13%; z-index: 2; }
