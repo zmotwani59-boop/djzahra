@@ -115,7 +115,7 @@ body {
   position: relative;
   z-index: 1;
   width: min(92vw, 880px);
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 1000 / 780;
   margin: 0 auto;
 }
 
@@ -269,3 +269,8 @@ footer p {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* When her Rive heart is live it carries its own nav, so the page nav waits until you scroll past it. */
+.pill { transition: opacity 250ms ease; }
+body.rive-on:not(.past-hero) .pill { opacity: 0; pointer-events: none; }
+.hero:has(.rive-slot.rive-live) { padding-top: 72px; }
