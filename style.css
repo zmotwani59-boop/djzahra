@@ -346,3 +346,6 @@ a.wordmark { text-decoration: none; }
   z-index: 2;
 }
 .rive-links a:focus-visible { outline: 3px solid var(--oxblood); outline-offset: -3px; }
+
+/* The header is invisible over the heart but sat on top of her icons and ate the clicks. */
+body.rive-on:not(.past-hero) .top { pointer-events: none; }
