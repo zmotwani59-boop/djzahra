@@ -66,13 +66,12 @@ const pixels=fc.getImageData(0,0,W,H),p=pixels.data;
 let light=0,visible=0;
 for(let y=0;y<40;y+=10)for(let x=0;x<W;x+=50){const i=(y*W+x)*4;if(p[i]+p[i+1]+p[i+2]>480||p[i+3]===0)light++;}
 if(light<35)return; // keep branding splash out of the visible composition
-for(let i=0;i<p.length;i+=4){
-const r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),mean=(r+g+b)/3;
-// The pastel backing and pale panel border are distinct from the darker artwork.
-const pastel=Math.max(0,Math.min(1,(lo-145)/37));
-const neutral=hi-lo<27?Math.max(0,Math.min(1,(mean-140)/48)):0;
-p[i+3]=Math.round(p[i+3]*(1-Math.max(pastel,neutral)));if(p[i+3]>200&&mean<150)visible++;
-}
+// Only remove light backing connected to the outside, not the highlights inside the heart.
+const count=W*H,mask=new Uint8Array(count),queue=new Int32Array(count);let read=0,write=0;
+function visit(j){if(j<0||j>=count||mask[j])return;const i=j*4,r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),mean=(r+g+b)/3;if(!(p[i+3]===0||(g>=r-30&&g>=b-25&&(lo>145||(hi-lo<30&&mean>140)))))return;mask[j]=1;queue[write++]=j;}
+for(let a=0;a<W;a++){visit(a);visit((H-1)*W+a);}for(let a=0;a<H;a++){visit(a*W);visit(a*W+W-1);}visit(35*W+500);
+while(read<write){const j=queue[read++];if(j%W!==0)visit(j-1);if(j%W!==W-1)visit(j+1);visit(j-W);visit(j+W);}
+for(let j=0;j<count;j++){const i=j*4,r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),mean=(r+g+b)/3;if(mask[j]){const pastel=Math.max(0,Math.min(1,(lo-145)/37));const neutral=hi-lo<30?Math.max(0,Math.min(1,(mean-140)/48)):0;p[i+3]=Math.round(p[i+3]*(1-Math.max(pastel,neutral)));}if(p[i+3]>200&&mean<150)visible++;}
 if(visible<400)return;
 fc.putImageData(pixels,0,0);
 nc.clearRect(0,0,W,cut);nc.drawImage(frame,0,0,W,cut,0,0,W,cut);
@@ -80,7 +79,10 @@ hc.clearRect(0,0,W,H);hc.drawImage(frame,0,join,W,H-join,0,join,W,H-join);
 const br=bridge.getBoundingClientRect(),nr=nav.getBoundingClientRect(),hr=hero.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),bw=Math.round(br.width*d),bh=Math.round(br.height*d);
 if(bw>0&&bh>0){if(bridge.width!==bw||bridge.height!==bh){bridge.width=bw;bridge.height=bh;}bc.clearRect(0,0,bw,bh);
 const startX=(nr.left-br.left)*d,endX=(hr.left-br.left)*d,startW=nr.width*d,endW=hr.width*d;
-for(let y=0;y<bh;y+=2){const u=y/bh,e=u*u*(3-2*u),sx=startX+(endX-startX)*e,sw=startW+(endW-startW)*e,sy=cut+(join-cut)*u;bc.drawImage(frame,0,sy,W,Math.max(1,(join-cut)*2/bh),sx,y,sw,Math.min(2,bh-y));}}
+const out=bc.createImageData(bw,bh),q=out.data;
+for(let y=0;y<bh;y++){const u=y/Math.max(1,bh-1),e=u*u*(3-2*u),sx=startX+(endX-startX)*e,sw=startW+(endW-startW)*e,sy=cut+(join-cut-1)*u,iy=Math.floor(sy),fy=sy-iy;
+for(let col=Math.max(0,Math.floor(sx));col<Math.min(bw,Math.ceil(sx+sw));col++){const xx=(col-sx)/sw*(W-1);if(xx<0||xx>=W-1)continue;const ix=Math.floor(xx),fx=xx-ix,j=(iy*W+ix)*4,k=j+W*4,w0=(1-fx)*(1-fy)*p[j+3],w1=fx*(1-fy)*p[j+7],w2=(1-fx)*fy*p[k+3],w3=fx*fy*p[k+7],a=w0+w1+w2+w3;if(a<1)continue;const o=(y*bw+col)*4;q[o+3]=a;for(let c=0;c<3;c++)q[o+c]=(w0*p[j+c]+w1*p[j+4+c]+w2*p[k+c]+w3*p[k+4+c])/a;}}
+bc.putImageData(out,0,0);}
 band.classList.add('ready');slot.classList.add('composite-ready');document.body.classList.add('band-connected');
 }catch(e){console.warn('Band presentation frame unavailable',e);}
 }
