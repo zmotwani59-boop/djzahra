@@ -6,7 +6,7 @@
 .brand-bar a{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.035em;font-weight:500}
 .brand-bar .text-link{margin:0;border:0}
 .artist-band{position:sticky;top:0;z-index:20;background:#fff;display:flex;justify-content:center;padding:0 40px}
-.artist-band canvas{display:block;width:min(100%,var(--art-width));height:auto;aspect-ratio:1000/170;opacity:0;filter:url(#deep-anatomy)}
+.artist-band canvas{display:block;width:min(100%,var(--art-width));height:auto;aspect-ratio:1000/170;opacity:0;filter:none}
 .artist-band.ready canvas{opacity:1}
 .band-links{position:absolute;inset:0;max-width:var(--art-width);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:0 3.5%;align-items:stretch}
 .band-links a{display:grid;place-items:center;text-align:center;min-height:44px;position:relative}
@@ -19,7 +19,7 @@
 .home-intro .rive-slot{width:100%;height:100%;aspect-ratio:auto}
 .home-intro .rive-stage{position:absolute;top:-27.868852459%;width:100%;height:auto;aspect-ratio:1000/780}
 .home-intro #rive-canvas{opacity:0!important;mask-image:none;pointer-events:none}
-.home-intro #heart-composite{position:absolute;inset:0;width:100%;height:100%;filter:url(#deep-anatomy);opacity:0;pointer-events:none}
+.home-intro #heart-composite{position:absolute;inset:0;width:100%;height:100%;filter:none;opacity:0;pointer-events:none}
 .band-connected .home-intro #heart-composite{opacity:1}
 .home-intro .rive-slot.rive-live:not(.composite-ready) .rive-fallback{display:grid}
 .home-intro .hero:has(.rive-slot:not(.composite-ready)) .hero-art{opacity:.28}
@@ -37,35 +37,11 @@
 .booking-strip .button-white{background:#142b49;color:white;border-color:#142b49}
 @media(min-width:761px) and (max-width:1000px){.artist-identity{bottom:10%;max-width:30%}.artist-identity h1{font-size:clamp(62px,8.2vw,100px);margin-bottom:16px}.artist-location{font-size:10px}}
 @media(max-width:760px){.brand-bar{padding:12px 20px}.artist-band{padding:0 20px}.band-links{left:20px;right:20px;padding:0 2%}.band-links a span{font-size:10px;padding:3px}.home-intro{display:flex;flex-direction:column;gap:0;padding:0;margin-bottom:34px}.home-intro .hero-wrap{width:100%;margin:0;order:0}.artist-identity{position:static;max-width:none;order:1;text-align:left;margin-top:10px}.artist-identity h1{font-size:clamp(65px,16vw,112px);line-height:.9;margin:0 0 12px}.artist-identity h1 span{display:inline}.artist-identity h1 span+span:before{content:" "}.artist-identity .lead,.artist-location{font-size:12px}.content-section{margin:34px 0 50px;padding-top:24px}}
-</style></head><body><a class="skip" href="#content">Skip to content</a><svg width="0" height="0" class="palette-def" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><filter id="deep-anatomy" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.35"/><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  .10 0 .90 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.8" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="1.8" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.8" offset="0"/></feComponentTransfer></filter></defs></svg><header class="brand-bar"><a class="brand" href="index.html" aria-label="DJ Zahra home">DJ ZAHRA<span class="brand-dot"></span></a><a class="text-link" href="press-kit.html">Press kit ↗</a></header><div class="artist-band" id="artist-band"><canvas width="1000" height="170" id="band-mirror" aria-label="Original animated band illustration"></canvas><nav class="band-links" aria-label="Artist navigation"><a href="mixes.html" style="--index:0"><span>Mixes</span></a><a href="live-sets.html" style="--index:1"><span>Live Sets</span></a><a href="about.html" style="--index:2"><span>About</span></a><a href="events.html" style="--index:3"><span>Events</span></a><a href="bookings.html" style="--index:4"><span>Bookings</span></a></nav></div><main id="content"><section class="home-intro"><div class="artist-identity"><h1><span>DJ</span><span>Zahra</span></h1><p class="lead">Melodic house / tech house</p><p class="artist-location">Washington, DC / New York City</p></div><div class="hero-wrap"><section class="hero" id="top">
+body{color:#102745}.brand-bar{display:grid;grid-template-columns:1fr auto 1fr;border:0;padding:20px 40px 0}.brand-bar h1{font:600 clamp(52px,6vw,94px)/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.035em}.brand-bar span,.brand-bar a{font:500 12px 'IBM Plex Mono',monospace}.brand-bar a{justify-self:end}.home-intro .rive-fallback img{width:32%;max-height:80%;object-fit:contain}.artist-band{background:white}.artist-band.ready .band-links a:hover{background:none;box-shadow:inset 0 2px #376ab0}.home-intro{margin-bottom:0}.content-section{margin-top:26px}:root{--art-width:min(930px,102svh)}.brand-bar span{color:#2b5389}.home-intro .rive-links a.play-link{min-height:40px}
+@media(max-width:760px){:root{--art-width:100%}.brand-bar{padding:16px 16px 8px;grid-template-columns:1fr auto}.brand-bar h1{grid-row:1;grid-column:1;font-size:46px}.brand-bar span{grid-row:2;grid-column:1/3;font-size:11px}.brand-bar a{grid-row:1;grid-column:2}.artist-band{padding:0}.band-links{inset:0}.home-intro{margin-inline:-20px}.home-intro .hero-wrap{width:100%}.home-intro .rive-fallback img{width:42%}.home-intro .rive-links a.play-link{top:86%}}
+</style></head><body><a class="skip" href="#content">Skip to content</a><header class="brand-bar"><span>Washington, DC / New York City</span><h1>DJ ZAHRA</h1><a class="text-link" href="press-kit.html">Press kit ↗</a></header><div class="artist-band" id="artist-band"><canvas width="1000" height="170" id="band-mirror" aria-label="Original animated band illustration"></canvas><nav class="band-links" aria-label="Artist navigation"><a href="mixes.html" style="--index:0"><span>Mixes</span></a><a href="live-sets.html" style="--index:1"><span>Live Sets</span></a><a href="about.html" style="--index:2"><span>About</span></a><a href="events.html" style="--index:3"><span>Events</span></a><a href="bookings.html" style="--index:4"><span>Bookings</span></a></nav></div><main id="content"><section class="home-intro"><div class="hero-wrap"><section class="hero" id="top">
   <!-- Stand-in line art (vessels + waves + pulse). Hidden automatically once assets/heart.riv loads. -->
-  <svg class="hero-art" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="vessels" fill="none" stroke-linecap="round">
-      <path class="vessel v1" d="M120 -10 C140 120 300 160 380 240 C430 300 460 330 500 380" stroke="#A6483C" stroke-width="6"/>
-      <path class="vessel v2" d="M300 -10 C320 100 420 180 470 260 C482 300 490 340 500 380" stroke="#C9756B" stroke-width="3"/>
-      <path class="vessel v3" d="M480 -10 C470 90 440 170 462 250 C472 300 490 340 500 380" stroke="#DCA0A0" stroke-width="2.5"/>
-      <path class="vessel v4" d="M680 -10 C672 110 590 200 550 260 C525 305 512 345 500 380" stroke="#4E7FB8" stroke-width="3"/>
-      <path class="vessel v5" d="M860 -10 C840 130 700 180 620 250 C570 300 530 340 500 380" stroke="#6E9CCB" stroke-width="6"/>
-      <g class="twigs" stroke-width="1.4" opacity="0.5">
-        <path d="M180 70 C220 90 250 90 285 80" stroke="#C9756B"/>
-        <path d="M340 170 C370 185 395 185 420 175" stroke="#DCA0A0"/>
-        <path d="M760 90 C730 115 705 120 680 115" stroke="#8FB4DC"/>
-        <path d="M640 190 C615 210 595 215 575 210" stroke="#4E7FB8"/>
-      </g>
-      <g class="flow" stroke="#ffffff" stroke-width="2" opacity="0.85">
-        <path d="M120 -10 C140 120 300 160 380 240 C430 300 460 330 500 380"/>
-        <path d="M860 -10 C840 130 700 180 620 250 C570 300 530 340 500 380"/>
-      </g>
-    </g>
-    <g class="waves" fill="none" stroke-linecap="round">
-      <path d="M-20 425 C150 405 300 448 520 428 C740 408 880 442 1030 420" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
-      <path d="M-20 468 C170 448 330 488 540 468 C750 448 890 482 1030 462" stroke="#F3D9D2" stroke-width="1.6" opacity="0.6"/>
-      <path d="M-20 512 C160 492 340 528 560 510 C760 494 900 524 1030 506" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
-      <path d="M-20 552 C180 534 360 566 580 550 C780 536 910 562 1030 546" stroke="#D3E4F2" stroke-width="1.6" opacity="0.6"/>
-    </g>
-    <polyline class="ekg" fill="none" stroke="#A6483C" stroke-width="2" opacity="0.4"
-      points="0,600 160,600 178,600 190,586 202,612 214,566 226,600 400,600 418,600 430,586 442,612 454,566 466,600 640,600 658,600 670,586 682,612 694,566 706,600 880,600 898,600 910,586 922,612 934,566 946,600 1000,600"/>
-  </svg>
+  
 
   <div class="rive-slot" id="rive-slot">
     <div class="rive-stage">
@@ -84,7 +60,7 @@
       <img src="assets/1-logo.png" alt="DJ Zahra anatomical heart logo">
     </div>
   </div>
-</section></div></section><section class="content-section split"><div><h2>Beats for the Heart</h2><iframe class="player" loading="lazy" title="Listen to After Hours on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2419991760&amp;color=%23142b49&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;show_playcount=false&amp;sharing=false&amp;visual=false"></iframe><a class="text-link" href="mixes.html">Explore all mixes ↗</a></div><img class="photo portrait" src="assets/dj-zahra-headphones.jpg" alt="DJ Zahra wearing headphones behind the decks" loading="lazy"></section><section class="content-section split reverse"><img class="photo portrait" src="assets/dj-zahra-club.jpg" alt="DJ Zahra performing in a club" loading="lazy"><div><h2>Live sets</h2><div class="venue-list"><div class="venue-row"><strong>Grand Central</strong><span>Washington, DC</span></div><div class="venue-row"><strong>12 After 12</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Tokyo Pearl</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Sweetie</strong><span>New York City</span></div></div><a class="text-link" href="live-sets.html">Live performances &amp; radio ↗</a></div></section><section class="booking-strip"><div><h2>Bookings</h2></div><a class="button button-white" href="bookings.html">Contact ↗</a></section></main><footer class="site-footer"><a class="brand" href="index.html">DJ ZAHRA<span class="brand-dot"></span></a><div><a href="https://soundcloud.com/dj_zahra" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.instagram.com/zahramotwani" target="_blank" rel="noopener">Instagram</a><a href="mailto:zmotwani59@gmail.com">Contact</a></div><small>© 2026 DJ Zahra</small></footer><script>
+</section></div></section><section class="content-section split"><div><h2>Beats for the Heart</h2><p>Melodic house / tech house</p><iframe class="player" loading="lazy" title="Listen to After Hours on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2419991760&amp;color=%23142b49&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;show_playcount=false&amp;sharing=false&amp;visual=false"></iframe><a class="text-link" href="mixes.html">Explore all mixes ↗</a></div><img class="photo portrait" src="assets/dj-zahra-headphones.jpg" alt="DJ Zahra wearing headphones behind the decks" loading="lazy"></section><section class="content-section split reverse"><img class="photo portrait" src="assets/dj-zahra-club.jpg" alt="DJ Zahra performing in a club" loading="lazy"><div><h2>Live sets</h2><div class="venue-list"><div class="venue-row"><strong>Grand Central</strong><span>Washington, DC</span></div><div class="venue-row"><strong>12 After 12</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Tokyo Pearl</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Sweetie</strong><span>New York City</span></div></div><a class="text-link" href="live-sets.html">Live performances &amp; radio ↗</a></div></section><section class="booking-strip"><div><h2>Bookings</h2></div><a class="button button-white" href="bookings.html">Contact ↗</a></section></main><footer class="site-footer"><a class="brand" href="index.html">DJ ZAHRA<span class="brand-dot"></span></a><div><a href="https://soundcloud.com/dj_zahra" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.instagram.com/zahramotwani" target="_blank" rel="noopener">Instagram</a><a href="mailto:zmotwani59@gmail.com">Contact</a></div><small>© 2026 DJ Zahra</small></footer><script>
 /* Keep the Rive source untouched. The three visible canvases use the same original
    animated frame: band and heart. Both pieces share the same scale and canvas alignment;
    the vessel paths are never stretched or redrawn. */
@@ -102,13 +78,25 @@ const pixels=fc.getImageData(0,0,W,H),p=pixels.data;
 let light=0,visible=0;
 for(let y=0;y<40;y+=10)for(let x=0;x<W;x+=50){const i=(y*W+x)*4;if(p[i]+p[i+1]+p[i+2]>480||p[i+3]===0)light++;}
 if(light<35)return; // keep branding splash out of the visible composition
-// Only remove light backing connected to the outside, not the highlights inside the heart.
-const count=W*H,mask=new Uint8Array(count),queue=new Int32Array(count);let read=0,write=0;
-function visit(j){if(j<0||j>=count||mask[j])return;const i=j*4,r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),mean=(r+g+b)/3;if(!(p[i+3]===0||(g>=r-30&&g>=b-25&&(lo>145||(hi-lo<30&&mean>140)))))return;mask[j]=1;queue[write++]=j;}
-for(let a=0;a<W;a++){visit(a);visit((H-1)*W+a);}for(let a=0;a<H;a++){visit(a*W);visit(a*W+W-1);}visit(35*W+500);
-while(read<write){const j=queue[read++];if(j%W!==0)visit(j-1);if(j%W!==W-1)visit(j+1);visit(j-W);visit(j+W);}
-for(let j=0;j<count;j++){const i=j*4,r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),mean=(r+g+b)/3;if(mask[j]){const pastel=Math.max(0,Math.min(1,(lo-145)/37));const neutral=hi-lo<30?Math.max(0,Math.min(1,(mean-140)/48)):0;p[i+3]=Math.round(p[i+3]*(1-Math.max(pastel,neutral)));}if(p[i+3]>200&&mean<150)visible++;}
-if(visible<400)return;
+// Map the original frame to a navy and blue print palette.
+let ink=0;
+for(let i=0;i<p.length;i+=4){
+ const r=p[i],g=p[i+1],b=p[i+2],y=(i/4000)|0,x=(i>>2)%W;
+ const tone=.28*r+.57*g+.15*b;
+ if(y<110&&tone<165)ink++;
+ const red=r-g,blue=b-r;
+ const detail=Math.max(red,blue,0);
+ const paper=Math.min(1,Math.max(0,(tone-178)/38))*Math.min(1,Math.max(0,(59-detail)/31));
+ const label=y>695&&y<740&&x>412&&x<589&&tone>216&&detail<12;
+ if(label){p[i]=p[i+1]=p[i+2]=255;continue;}
+ p[i+3]*=1-paper;
+ const t=Math.min(1,Math.max(0,(tone-39)/155));
+ const v=Math.min(1,Math.max(0,blue/75));
+ p[i]=10+59*t+58*t*t;
+ p[i+1]=25+85*t+56*t*t+19*v;
+ p[i+2]=55+125*t+43*t*t+37*v;
+}
+if(ink<150)return;
 fc.putImageData(pixels,0,0);
 nc.clearRect(0,0,W,cut);nc.drawImage(frame,0,0,W,cut,0,0,W,cut);
 hc.clearRect(0,0,W,H);hc.drawImage(frame,0,cut,W,H-cut,0,cut,W,H-cut);
