@@ -1,109 +1,30 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DJ Zahra — melodic house and tech house DJ in Washington, DC and New York City."><title>Home | DJ Zahra</title><link rel="icon" type="image/png" href="assets/1-logo.png"><link rel="stylesheet" href="style.css?v=editorial-20261227"><script defer src="main.js"></script><style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-:root{--art-width:900px;--navy:#142b49;--ink:#12141b}
-.palette-def{position:absolute;width:0;height:0;pointer-events:none}
-.brand-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 40px;max-width:1320px;margin:auto;border-bottom:1px solid #e7e9eb}
-.brand-bar a{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.035em;font-weight:500}
-.brand-bar .text-link{margin:0;border:0}
-.artist-band{position:sticky;top:0;z-index:20;background:#fff;display:flex;justify-content:center;padding:0 40px}
-.artist-band canvas{display:block;width:min(100%,var(--art-width));height:auto;aspect-ratio:1000/170;opacity:0;filter:none}
-.artist-band.ready canvas{opacity:1}
-.band-links{position:absolute;inset:0;max-width:var(--art-width);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:0 3.5%;align-items:stretch}
-.band-links a{display:grid;place-items:center;text-align:center;min-height:44px;position:relative}
-.band-links a span{background:white;padding:5px;color:#142b49;font-size:13px;font-weight:600}
-.artist-band.ready .band-links a span{opacity:0}
-.band-links a:hover{background:#142b4909}.band-links a:focus-visible{outline:2px solid #762536;outline-offset:-3px}
-.home-intro{position:relative;display:block;min-height:0;padding:0;margin:0 auto 36px}
-.home-intro .hero-wrap{width:min(100%,var(--art-width));margin:auto}
-.home-intro .hero{aspect-ratio:1000/610;background:transparent;overflow:hidden}
-.home-intro .rive-slot{width:100%;height:100%;aspect-ratio:auto}
-.home-intro .rive-stage{position:absolute;top:-27.868852459%;width:100%;height:auto;aspect-ratio:1000/780}
-.home-intro #rive-canvas{opacity:0!important;mask-image:none;pointer-events:none}
-.home-intro #heart-composite{position:absolute;inset:0;width:100%;height:100%;filter:none;opacity:0;pointer-events:none}
-.band-connected .home-intro #heart-composite{opacity:1}
-.home-intro .rive-slot.rive-live:not(.composite-ready) .rive-fallback{display:grid}
-.home-intro .hero:has(.rive-slot:not(.composite-ready)) .hero-art{opacity:.28}
-.home-intro .rive-links a:not(.play-link){display:none}.home-intro .rive-links .vinyl-block{display:none}
-.home-intro .rive-links{visibility:hidden}.band-connected .home-intro .rive-links{visibility:visible}
-.home-intro .rive-fallback img{filter:none}
-.artist-identity{position:absolute;z-index:2;left:0;bottom:17%;max-width:32%;pointer-events:none}
-.artist-identity h1{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-size:clamp(70px,8.6vw,148px);font-weight:600;line-height:.79;letter-spacing:-.035em;color:#142b49;margin:0 0 24px;text-transform:uppercase}
-.artist-identity h1 span{display:block}
-.artist-identity .lead,.artist-location{font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,1.1vw,14px);font-weight:400;line-height:1.65;color:#222b36}
-.artist-location{margin-top:2px}
-.content-section{border-top:1px solid #dce2e9;padding-top:32px;margin:48px 0 72px}
-.content-section h2,.booking-strip h2{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:-.02em;font-size:clamp(42px,5vw,72px)}
-.booking-strip{background:transparent;color:#142b49;border-top:1px solid #dce2e9;padding:30px 0;margin-top:50px}
-.booking-strip .button-white{background:#142b49;color:white;border-color:#142b49}
-@media(min-width:761px) and (max-width:1000px){.artist-identity{bottom:10%;max-width:30%}.artist-identity h1{font-size:clamp(62px,8.2vw,100px);margin-bottom:16px}.artist-location{font-size:10px}}
-@media(max-width:760px){.brand-bar{padding:12px 20px}.artist-band{padding:0 20px}.band-links{left:20px;right:20px;padding:0 2%}.band-links a span{font-size:10px;padding:3px}.home-intro{display:flex;flex-direction:column;gap:0;padding:0;margin-bottom:34px}.home-intro .hero-wrap{width:100%;margin:0;order:0}.artist-identity{position:static;max-width:none;order:1;text-align:left;margin-top:10px}.artist-identity h1{font-size:clamp(65px,16vw,112px);line-height:.9;margin:0 0 12px}.artist-identity h1 span{display:inline}.artist-identity h1 span+span:before{content:" "}.artist-identity .lead,.artist-location{font-size:12px}.content-section{margin:34px 0 50px;padding-top:24px}}
-body{color:#102745}.brand-bar{display:grid;grid-template-columns:1fr auto 1fr;border:0;padding:20px 40px 0}.brand-bar h1{font:600 clamp(52px,6vw,94px)/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.035em}.brand-bar span,.brand-bar a{font:500 12px 'IBM Plex Mono',monospace}.brand-bar a{justify-self:end}.home-intro .rive-fallback img{width:32%;max-height:80%;object-fit:contain}.artist-band{background:white}.artist-band.ready .band-links a:hover{background:none;box-shadow:inset 0 2px #376ab0}.home-intro{margin-bottom:0}.content-section{margin-top:26px}:root{--art-width:min(930px,102svh)}.brand-bar span{color:#2b5389}.home-intro .rive-links a.play-link{min-height:40px}
-@media(max-width:760px){:root{--art-width:100%}.brand-bar{padding:16px 16px 8px;grid-template-columns:1fr auto}.brand-bar h1{grid-row:1;grid-column:1;font-size:46px}.brand-bar span{grid-row:2;grid-column:1/3;font-size:11px}.brand-bar a{grid-row:1;grid-column:2}.artist-band{padding:0}.band-links{inset:0}.home-intro{margin-inline:-20px}.home-intro .hero-wrap{width:100%}.home-intro .rive-fallback img{width:42%}.home-intro .rive-links a.play-link{top:86%}}
-</style></head><body><a class="skip" href="#content">Skip to content</a><header class="brand-bar"><span>Washington, DC / New York City</span><h1>DJ ZAHRA</h1><a class="text-link" href="press-kit.html">Press kit ↗</a></header><div class="artist-band" id="artist-band"><canvas width="1000" height="170" id="band-mirror" aria-label="Original animated band illustration"></canvas><nav class="band-links" aria-label="Artist navigation"><a href="mixes.html" style="--index:0"><span>Mixes</span></a><a href="live-sets.html" style="--index:1"><span>Live Sets</span></a><a href="about.html" style="--index:2"><span>About</span></a><a href="events.html" style="--index:3"><span>Events</span></a><a href="bookings.html" style="--index:4"><span>Bookings</span></a></nav></div><main id="content"><section class="home-intro"><div class="hero-wrap"><section class="hero" id="top">
-  <!-- Stand-in line art (vessels + waves + pulse). Hidden automatically once assets/heart.riv loads. -->
-  
-
-  <div class="rive-slot" id="rive-slot">
-    <div class="rive-stage">
-      <canvas id="rive-canvas" aria-hidden="true"></canvas><canvas id="heart-composite" aria-label="Original beating heart with connected vessels"></canvas>
-      <nav class="rive-links" aria-label="Main">
-        <a href="mixes.html" style="left:4.6%" aria-label="Mixes"></a>
-        <a href="live-sets.html" style="left:23.0%" aria-label="Live Sets"></a>
-        <a href="about.html" style="left:41.5%" aria-label="About"></a>
-        <a href="events.html" style="left:60.0%" aria-label="Events"></a>
-        <a href="bookings.html" style="left:78.5%" aria-label="Bookings"></a>
-        <a class="play-link" href="mixes.html" aria-label="Play a mix"></a>
-        <span class="vinyl-block" aria-hidden="true"></span>
-      </nav>
-    </div>
-    <div class="rive-fallback" id="rive-fallback">
-      <img src="assets/1-logo.png" alt="DJ Zahra anatomical heart logo">
-    </div>
-  </div>
-</section></div></section><section class="content-section split"><div><h2>Beats for the Heart</h2><p>Melodic house / tech house</p><iframe class="player" loading="lazy" title="Listen to After Hours on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2419991760&amp;color=%23142b49&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;show_playcount=false&amp;sharing=false&amp;visual=false"></iframe><a class="text-link" href="mixes.html">Explore all mixes ↗</a></div><img class="photo portrait" src="assets/dj-zahra-headphones.jpg" alt="DJ Zahra wearing headphones behind the decks" loading="lazy"></section><section class="content-section split reverse"><img class="photo portrait" src="assets/dj-zahra-club.jpg" alt="DJ Zahra performing in a club" loading="lazy"><div><h2>Live sets</h2><div class="venue-list"><div class="venue-row"><strong>Grand Central</strong><span>Washington, DC</span></div><div class="venue-row"><strong>12 After 12</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Tokyo Pearl</strong><span>Washington, DC</span></div><div class="venue-row"><strong>Sweetie</strong><span>New York City</span></div></div><a class="text-link" href="live-sets.html">Live performances &amp; radio ↗</a></div></section><section class="booking-strip"><div><h2>Bookings</h2></div><a class="button button-white" href="bookings.html">Contact ↗</a></section></main><footer class="site-footer"><a class="brand" href="index.html">DJ ZAHRA<span class="brand-dot"></span></a><div><a href="https://soundcloud.com/dj_zahra" target="_blank" rel="noopener">SoundCloud</a><a href="https://www.instagram.com/zahramotwani" target="_blank" rel="noopener">Instagram</a><a href="mailto:zmotwani59@gmail.com">Contact</a></div><small>© 2026 DJ Zahra</small></footer><script>
-/* Keep the Rive source untouched. The three visible canvases use the same original
-   animated frame: band and heart. Both pieces share the same scale and canvas alignment;
-   the vessel paths are never stretched or redrawn. */
-(() => {
-const source=document.getElementById('rive-canvas'), slot=document.getElementById('rive-slot'), band=document.getElementById('artist-band'), nav=document.getElementById('band-mirror'), hero=document.getElementById('heart-composite');
-if(!source||!nav||!hero)return;
-const W=1000,H=780,cut=170, frame=document.createElement('canvas');
-frame.width=W;frame.height=H;const fc=frame.getContext('2d',{willReadFrequently:true}),nc=nav.getContext('2d'),hc=hero.getContext('2d');
-hero.width=W;hero.height=H;let last=0;
-function draw(t){
-requestAnimationFrame(draw);if(t-last<40||!slot.classList.contains('rive-live')||!source.width||!source.height)return;last=t;
-try{
-fc.clearRect(0,0,W,H);fc.drawImage(source,0,0,W,H);
-const pixels=fc.getImageData(0,0,W,H),p=pixels.data;
-let light=0,visible=0;
-for(let y=0;y<40;y+=10)for(let x=0;x<W;x+=50){const i=(y*W+x)*4;if(p[i]+p[i+1]+p[i+2]>480||p[i+3]===0)light++;}
-if(light<35)return; // keep branding splash out of the visible composition
-// Map the original frame to a navy and blue print palette.
-let ink=0;
-for(let i=0;i<p.length;i+=4){
- const r=p[i],g=p[i+1],b=p[i+2],y=(i/4000)|0,x=(i>>2)%W;
- const tone=.28*r+.57*g+.15*b;
- if(y<110&&tone<165)ink++;
- const red=r-g,blue=b-r;
- const detail=Math.max(red,blue,0);
- const paper=Math.min(1,Math.max(0,(tone-178)/38))*Math.min(1,Math.max(0,(59-detail)/31));
- const label=y>695&&y<740&&x>412&&x<589&&tone>216&&detail<12;
- if(label){p[i]=p[i+1]=p[i+2]=255;continue;}
- p[i+3]*=1-paper;
- const t=Math.min(1,Math.max(0,(tone-39)/155));
- const v=Math.min(1,Math.max(0,blue/75));
- p[i]=10+59*t+58*t*t;
- p[i+1]=25+85*t+56*t*t+19*v;
- p[i+2]=55+125*t+43*t*t+37*v;
-}
-if(ink<150)return;
-fc.putImageData(pixels,0,0);
-nc.clearRect(0,0,W,cut);nc.drawImage(frame,0,0,W,cut,0,0,W,cut);
-hc.clearRect(0,0,W,H);hc.drawImage(frame,0,cut,W,H-cut,0,cut,W,H-cut);
-
-band.classList.add('ready');slot.classList.add('composite-ready');document.body.classList.add('band-connected');
-}catch(e){console.warn('Band presentation frame unavailable',e);}
-}
-requestAnimationFrame(draw);
-})();
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DJ Zahra</title><meta name="description" content="DJ Zahra: melodic house and tech house DJ and producer in Washington, DC and New York City."><link rel="icon" href="assets/1-logo.png"><meta property="og:title" content="DJ Zahra"><meta property="og:description" content="Melodic house and tech house. DC and NYC."><meta property="og:image" content="https://zmotwani59-boop.github.io/djzahra/assets/press-og.jpg"><meta property="og:url" content="https://zmotwani59-boop.github.io/djzahra/"><link rel="stylesheet" href="site.css?v=4"><script defer src="main.js"></script><style>.first{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100svh;min-height:620px;row-gap:0;gap:0;padding-top:44px}
+.first h1{white-space:nowrap;font-size:min(17.4vw,15svh)}
+.box{width:min(114vw,calc((100svh - 300px)*1.33));aspect-ratio:1000/780;position:relative;flex:none}
+.rive-slot,#rive-canvas,#heart{position:absolute;inset:0;width:100%;height:100%}
+#rive-canvas{opacity:0;pointer-events:none}#heart{filter:url(#deep-anatomy);pointer-events:none}
+.rive-links{position:absolute;inset:0;visibility:hidden}.drawn .rive-links{visibility:visible}
+.rive-links a{position:absolute;top:2.5%;width:17%;height:19%}
+.rive-links span{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);background:#fff;font-weight:800;font-size:clamp(14px,1.5vw,19px);line-height:1;padding:5px 5px;min-width:52%;text-align:center;white-space:nowrap;text-transform:uppercase;letter-spacing:0}
+.rive-links a.play-link{top:87.5%;left:37.5%;width:25%;height:10%}
+.fallback{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:18px}.fallback img{height:65%;object-fit:contain}.fallback p{display:flex;gap:16px;font-weight:800;text-transform:uppercase}.noheart:not(.drawn) .fallback{display:flex}
+.where{text-align:center;font-weight:600;font-size:15px;margin-top:14px}.first h1{margin-bottom:-6px}.rive-links a.play-link{top:87.5%;left:36%;width:28%;height:9.6%;display:flex;align-items:center;justify-content:center;background:#0b0b0b;color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.5vw,20px)}@media(max-width:799px){.rive-links span{font-size:15px}}</style></head><body class=""><header class="top"><span></span><nav><a href="press-kit.html">Press kit</a><a href="bookings.html">Book</a></nav></header><main><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deep-anatomy" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.35"/><feComponentTransfer><feFuncR type="gamma" exponent="1.35"/><feFuncG type="gamma" exponent="1.35"/><feFuncB type="gamma" exponent="1.35"/></feComponentTransfer></filter></svg><section class="screen first"><h1>DJ Zahra</h1><div class="box"><div class="rive-slot" id="rive-slot"><canvas id="rive-canvas" aria-hidden="true"></canvas><canvas id="heart" width="1000" height="780" aria-label="Beating heart"></canvas><nav class="rive-links" aria-label="Sections"><a href="mixes.html" style="left:4.6%"><span>Mixes</span></a><a href="live-sets.html" style="left:23%"><span>Live</span></a><a href="about.html" style="left:41.5%"><span>About</span></a><a href="events.html" style="left:60%"><span>Events</span></a><a href="bookings.html" style="left:78.5%"><span>Book</span></a><a class="play-link" href="mixes.html">&#9654;&#xFE0E;&nbsp; Play a mix</a></nav><div class="fallback"><img src="assets/1-logo.png" alt="DJ Zahra heart logo"><p><a href="mixes.html">Mixes</a><a href="live-sets.html">Live</a><a href="about.html">About</a><a href="events.html">Events</a><a href="bookings.html">Book</a></p></div></div></div><p class="where">Melodic house &amp; tech house<br>Washington, DC · New York City</p></section>
+<div class="tick" aria-hidden="true"><div><span>Melodic house<i>&#9829;&#xFE0E;</i>Tech house<i>&#9829;&#xFE0E;</i>DC<i>&#9829;&#xFE0E;</i>NYC<i>&#9829;&#xFE0E;</i>Melodic house<i>&#9829;&#xFE0E;</i>Tech house<i>&#9829;&#xFE0E;</i>DC<i>&#9829;&#xFE0E;</i>NYC<i>&#9829;&#xFE0E;</i></span><span>Melodic house<i>&#9829;&#xFE0E;</i>Tech house<i>&#9829;&#xFE0E;</i>DC<i>&#9829;&#xFE0E;</i>NYC<i>&#9829;&#xFE0E;</i>Melodic house<i>&#9829;&#xFE0E;</i>Tech house<i>&#9829;&#xFE0E;</i>DC<i>&#9829;&#xFE0E;</i>NYC<i>&#9829;&#xFE0E;</i></span></div></div>
+<section class="screen photo"><img src="assets/dj-zahra-club.jpg" alt="DJ Zahra mixing in a club" style="object-position:33% 30%"><h2>I play<br>it loud.</h2></section>
+<section class="screen black center"><div class="pad" style="width:100%"><h2>I make<br>it too.</h2><p class="sub">Elite-tier production, mixing and mastering.</p><iframe class="player" loading="lazy" title="Listen to After Hours on SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2419991760&amp;color=%230b0b0b&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;show_playcount=false&amp;sharing=false&amp;visual=false&amp;show_artwork=false"></iframe><a class="btn" href="press-kit.html">See the press kit</a></div></section>
+<section class="screen photo"><img src="assets/dj-zahra-lights.jpg" alt="DJ Zahra on the decks under club lights" style="object-position:50% 55%"><h2>Book<br>me.</h2><a class="btn" href="mailto:zmotwani59@gmail.com?subject=DJ%20Zahra%20Booking%20Inquiry" style="align-self:flex-start">zmotwani59@gmail.com</a></section>
+<script>(() => {
+const source=document.getElementById('rive-canvas'),slot=document.getElementById('rive-slot'),hero=document.getElementById('heart');
+const W=1000,H=780,hc=hero.getContext('2d',{willReadFrequently:true});let last=0;
+function draw(t){requestAnimationFrame(draw);if(t-last<40||!slot.classList.contains('rive-live')||!source.width)return;last=t;
+hc.drawImage(source,0,0,W,H);const im=hc.getImageData(0,0,W,H),p=im.data;
+let light=0;for(let y=0;y<40;y+=10)for(let x=0;x<W;x+=50){const i=(y*W+x)*4;if(p[i]+p[i+1]+p[i+2]>480||p[i+3]===0)light++;}
+if(light<35){hc.clearRect(0,0,W,H);return;}
+const at=(x,y)=>{const i=(y*W+x)*4,a=p[i+3]/255;return [0,1,2].map(c=>p[i+c]*a+255*(1-a));};
+const tl=at(4,4),tr=at(W-5,4),bl=at(4,H-5),br=at(W-5,H-5);
+for(let y=0;y<H;y++){const v=y/(H-1);for(let x=0;x<W;x++){const u=x/(W-1),i=(y*W+x)*4,a=p[i+3]/255;
+for(let c=0;c<3;c++){const bg=(tl[c]*(1-u)+tr[c]*u)*(1-v)+(bl[c]*(1-u)+br[c]*u)*v;let k=(p[i+c]*a+255*(1-a))/bg;
+p[i+c]=k>=(y<200?.905:.922)?255:k>.87?255*(.87+(k-.87)*(.13/.052)):255*k;}p[i+3]=255;}}
+hc.putImageData(im,0,0);const k=innerWidth<800?1.42:1.25,tc=document.createElement('canvas');tc.width=W;tc.height=H;tc.getContext('2d').putImageData(im,0,0);for(const c of [131,315,500,685,870]){hc.fillStyle='#fff';hc.fillRect(c-52,34,104,84);hc.drawImage(tc,c-48,36,96,80,c-48*k,116-80*k,96*k,80*k);}document.body.classList.add('drawn');}
+requestAnimationFrame(draw);})();
+setTimeout(()=>{if(!document.body.classList.contains("drawn"))document.body.classList.add("noheart")},9000);</script></main><footer class="foot"><span><a href="index.html">Home</a><a href="mixes.html">Mixes</a><a href="live-sets.html">Live</a><a href="about.html">About</a><a href="events.html">Events</a><a href="press-kit.html">Press kit</a><a href="bookings.html">Book</a></span><span><a href="https://soundcloud.com/dj_zahra">SoundCloud</a><a href="https://www.instagram.com/zahramotwani">Instagram</a><a href="mailto:zmotwani59@gmail.com">Email</a></span></footer><script src="site.js?v=4"></script></body></html>
