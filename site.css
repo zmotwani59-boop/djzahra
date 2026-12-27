@@ -30,3 +30,5 @@ h1{font-size:clamp(64px,19vw,220px)}h2{font-size:clamp(56px,14.5vw,168px)}
 .foot span{flex-basis:100%;display:flex;flex-wrap:wrap;gap:14px 24px}.foot span+span{font-weight:400;text-decoration:underline;text-underline-offset:4px}
 .half{min-height:78svh}@media(min-width:800px){.screen.photo{padding:24px 5vw 48px}}@media(max-width:799px){.about .sub{margin-top:-10px}}.photo:before{content:"";position:absolute;inset:0 0 82%;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:1;pointer-events:none}@media(min-width:800px){.half{min-height:88svh}}
 @media(prefers-reduced-motion:reduce){.tick>div{animation:none}}
+@media(min-aspect-ratio:13/10){.screen.photo{justify-content:center;background:#0b0b0b}.photo>img{inset:0 0 0 auto;width:auto;height:100%;max-width:none;transform:none!important}.photo:after{display:none}.photo h1{font-size:min(12.6vw,23svh)}.photo h2{font-size:min(10vw,19svh)}.photo h1,.photo h2{text-shadow:0 2px 24px rgba(0,0,0,.45)}.photo .sub{max-width:24ch}}
+.tick+.screen{min-height:calc(100svh - 64px)}
