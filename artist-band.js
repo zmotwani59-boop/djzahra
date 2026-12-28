@@ -10,7 +10,7 @@ const tl=at(4,4),tr=at(W-5,4),bl=at(4,H-5),br=at(W-5,H-5);
 for(let y=0;y<H;y++){const v=y/(H-1);for(let x=0;x<W;x++){const u=x/(W-1),i=(y*W+x)*4,a=p[i+3]/255;
 for(let c=0;c<3;c++){const bg=(tl[c]*(1-u)+tr[c]*u)*(1-v)+(bl[c]*(1-u)+br[c]*u)*v;let k=(p[i+c]*a+255*(1-a))/bg;
 p[i+c]=k>=(y<200?.905:.922)?255:k>.87?255*(.87+(k-.87)*(.13/.052)):255*k;}p[i+3]=255;const r=p[i],g=p[i+1],b=p[i+2];if(r+g+b<765){const L=.213*r+.715*g+.072*b;p[i]=G[cl(L+(r-L)*1.35)];p[i+1]=G[cl(L+(g-L)*1.35)];p[i+2]=G[cl(L+(b-L)*1.35)];}}}
-hc.putImageData(im,0,0);
+for(let i=0;i<p.length;i+=4){const l=.213*p[i]+.715*p[i+1]+.072*p[i+2];if(l<249){const a=1-l/255;p[i]=255-235*a;p[i+1]=255-212*a;p[i+2]=255-176*a;}}hc.putImageData(im,0,0);
 const lines=[[152,170,164,160,156,154,148],[338,367,358,352,346,341,330],[544,566,561,558,552,546,538],[724,734,735,732,729,724,718],[908,924,922,919,914,910,900]],ys=[116,165,150,140,130,120,105];
 const boxes=[[100,160],[272,353],[466,534],[650,720],[822,916]];
 const k=innerWidth<800?1.42:1.25,once=0;if(!tx)return;tx.clearRect(0,0,W,H);tx.drawImage(hero,0,0);
