@@ -1,5 +1,6 @@
 (() => {
 const source=document.getElementById('rive-canvas'),slot=document.getElementById('rive-slot'),hero=document.getElementById('heart');
+const compact=!!document.querySelector('.shared-band');
 const W=1000,H=780,hc=hero.getContext('2d',{willReadFrequently:true});let last=0;const G=new Uint8Array(256);for(let q=0;q<256;q++)G[q]=Math.round(255*Math.pow(q/255,1.35));const cl=v=>v<0?0:v>255?255:v|0;const tc=document.createElement('canvas');tc.width=W;tc.height=H;const tx=tc.getContext('2d',{willReadFrequently:true});
 function draw(t){requestAnimationFrame(draw);if(t-last<40||!slot.classList.contains('rive-live')||!source.width)return;last=t;
 hc.drawImage(source,0,0,W,H);const im=hc.getImageData(0,0,W,H),p=im.data;
@@ -20,7 +21,7 @@ hc.fillStyle='#fff';hc.fillRect(0,0,W,CUT);hc.globalCompositeOperation='multiply
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 cols.forEach(([a,b,v],i)=>{
  const time=t/1000,phase=time*[3.8,1.8,2.7,1.35,1.1][i]+i;
- const amp=reduced?0:[.065,.045,.035,.075,.045][i];
+ const amp=reduced?0:[.065,.045,.035,.075,.045][i]*(compact?.4:1);
  let angle=Math.sin(phase)*amp;
  if(i===0)angle+=Math.sin(phase*2)*amp*.35;
  const lift=reduced?0:(i===2?Math.sin(phase)*2:0);
@@ -35,5 +36,6 @@ const g=hc.createLinearGradient(0,CUT,0,158);g.addColorStop(0,ink(v,113));g.addC
 hc.fillStyle='#fff';hc.fillRect(R[n][0],CUT,R[n][1]-R[n][0],41);
 hc.beginPath();hc.moveTo(v,CUT-1);for(let q=1;q<5;q++)hc.quadraticCurveTo(pts[q][0],pts[q][1],(pts[q][0]+pts[q+1][0])/2,(pts[q][1]+pts[q+1][1])/2);hc.lineTo(pts[5][0],158);
 hc.strokeStyle=g;hc.lineWidth=4.6;hc.lineCap='butt';hc.stroke();}
+if(compact)hc.clearRect(0,CUT,W,H-CUT);
 document.body.classList.add('drawn');}
 requestAnimationFrame(draw);})();
