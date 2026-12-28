@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Keep descriptive labels readable and honor the chosen blue palette. */
 .player{color-scheme:light}.art-module canvas{outline-offset:4px}.intro .featured .kicker{font-size:11px}.art-help{pointer-events:none}
+
+.musician-controls button:hover{background:transparent}.art-status{color:#708196;font-size:10px}
