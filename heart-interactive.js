@@ -7,7 +7,8 @@ const bx=base.getContext('2d',{willReadFrequently:true}),image=new Image();
 const names=['Drummer','Guitarist','Keyboard player','Singer','Cellist'];
 const anchors=[152,338,544,724,908],regions=[[40,222],[222,412],[412,600],[600,795],[795,975]];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let nativeReady=false,nativeCanvas=null,nativeLast=0;
+let nativeReady=false,nativeLoaded=false,nativeCanvas=null,nativeRuntime=null,nativeLast=0;
+const probe=document.createElement('canvas');probe.width=W;probe.height=H;const px=probe.getContext('2d',{willReadFrequently:true});
 let loaded=false,paused=reduced,active=-1,previous=-1,clock=0,last=0,pointer={x:500,y:450,inside:false},target=2,guide=.5;
 const levels=[0,0,0,0,0],bursts=[];
 const status=document.getElementById('art-status'),toggle=document.getElementById('motion-toggle');
@@ -16,7 +17,7 @@ function position(e){let r=canvas.getBoundingClientRect();pointer={x:(e.clientX-
 host.addEventListener('pointermove',position);host.addEventListener('pointerleave',()=>{pointer.inside=false;setActive(-1)});
 canvas.addEventListener('pointerdown',e=>{position(e);canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(()=>setActive(-1),1000)});
 host.querySelectorAll('[data-musician]').forEach(b=>{let i=Number(b.dataset.musician);b.addEventListener('pointerenter',()=>setActive(i));b.addEventListener('pointermove',e=>{position(e);setActive(i)});b.addEventListener('pointerdown',e=>{position(e);setActive(i)});b.addEventListener('click',()=>setActive(i));b.addEventListener('focus',()=>setActive(i));b.addEventListener('blur',()=>setActive(-1));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setActive(i);}})});
-function updateToggle(){toggle.textContent=paused?'Resume motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));}
+function updateToggle(){if(nativeRuntime&&nativeLoaded){if(paused)nativeRuntime.pause();else nativeRuntime.play('Main');}toggle.textContent=paused?'Resume motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));}
 toggle.onclick=()=>{paused=!paused;updateToggle()};updateToggle();
 document.getElementById('reset-flow').onclick=()=>{pointer.inside=false;target=2;guide=.5;bursts.length=0;setActive(-1)};
 const ends=[[480,365],[507,354],[537,355],[585,397],[607,407]];
@@ -37,8 +38,8 @@ if(i===2){for(let k=0;k<3;k++){let h=size*(.5+.3*Math.sin(clock*4+k));ctx.fillRe
 if(i===3){ctx.beginPath();ctx.arc(0,0,size,-.7,.7);ctx.stroke();ctx.beginPath();ctx.arc(0,0,size*1.5,-.7,.7);ctx.stroke();}
 if(i===4){ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(0,size);ctx.stroke();ctx.beginPath();ctx.ellipse(-3,size,3,2,-.4,0,Math.PI*2);ctx.fill();}ctx.restore();}
 function draw(ms){requestAnimationFrame(draw);let dt=Math.min(.045,(ms-last)/1000||0);last=ms;if(!paused)clock+=dt;if(!loaded)return;
-if(nativeReady&&!paused&&ms-nativeLast>90){nativeLast=ms;try{let nx=nativeCanvas.getContext('2d'),corner=nx.getImageData(4,4,1,1).data,center=nx.getImageData(500,500,1,1).data;if((corner[0]+corner[1]+corner[2]>500||corner[3]===0)&&center[3]>100&&center[0]+center[1]+center[2]<650)prepare(nativeCanvas);}catch(e){nativeReady=false}}
-ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0);
+if(nativeLoaded&&!paused&&ms-nativeLast>90){nativeLast=ms;try{px.clearRect(0,0,W,H);px.drawImage(nativeCanvas,0,0,W,H);let corner=px.getImageData(4,4,1,1).data,center=px.getImageData(500,500,1,1).data;if((corner[0]+corner[1]+corner[2]>500||corner[3]===0)&&center[3]>100&&center[0]+center[1]+center[2]<650){nativeReady=true;nativeCanvas.style.opacity='1';host.dataset.heartbeat='live';}}catch(e){host.dataset.heartbeat='fallback';}}
+const ratio=Math.min(2,devicePixelRatio||1);const desiredW=Math.round(canvas.clientWidth*ratio),desiredH=Math.round(canvas.clientHeight*ratio);if(canvas.width!==desiredW||canvas.height!==desiredH){canvas.width=desiredW;canvas.height=desiredH;}ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0);if(nativeReady)ctx.clearRect(0,200,W,490);
 ctx.fillStyle='#fff';ctx.fillRect(0,0,W,116);
 regions.forEach(([a,b],i)=>{levels[i]+=(Number(active===i)-levels[i])*Math.min(1,dt*4);let n=levels[i],t=clock,f=[2.2,1.5,1.8,1.2,1.0][i],rot=paused?0:Math.sin(t*f+i)*[.008,.01,.006,.012,.008][i]*n;
 ctx.save();ctx.translate(anchors[i],116);ctx.rotate(rot);let sy=paused?1:1+n*.004*Math.sin(t*f*2);ctx.scale(1,sy);ctx.drawImage(base,a,18,b-a,98,a-anchors[i],-98,b-a,98);ctx.restore();
@@ -49,5 +50,5 @@ if(pointer.inside){for(let i=0;i<5;i++){if(i!==target)continue;for(let j=0;j<3;j
 }
 requestAnimationFrame(draw);
 // Use the original Rive export for its native heartbeat. Pointer events stay on the interaction layer.
-if(!reduced){const loader=document.createElement('script');loader.src='https://unpkg.com/@rive-app/canvas@2';loader.onload=()=>{fetch('assets/heart.riv.b64.txt').then(r=>{if(!r.ok)throw Error('Rive unavailable');return r.text()}).then(text=>{const binary=atob(text.trim()),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));nativeCanvas=document.createElement('canvas');nativeCanvas.width=W;nativeCanvas.height=H;nativeCanvas.setAttribute('aria-hidden','true');nativeCanvas.style.cssText='position:fixed;left:-2000px;top:0;width:1000px;height:780px;pointer-events:none';document.body.append(nativeCanvas);let runtime=new rive.Rive({buffer:bytes.buffer,canvas:nativeCanvas,autoplay:true,autoBind:true,stateMachines:'Main',layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.Center}),onLoad:()=>{nativeCanvas.width=W;nativeCanvas.height=H;nativeReady=true;}});}).catch(()=>{});};document.head.append(loader);}
+if(!reduced){const loader=document.createElement('script');loader.src='https://unpkg.com/@rive-app/canvas@2';loader.onload=()=>{fetch('assets/heart.riv.b64.txt').then(r=>{if(!r.ok)throw Error('Rive unavailable');return r.text()}).then(text=>{const binary=atob(text.trim()),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));nativeCanvas=document.createElement('canvas');nativeCanvas.width=W;nativeCanvas.height=H;nativeCanvas.setAttribute('aria-hidden','true');nativeCanvas.id='heart-native';nativeCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;clip-path:inset(25.641% 0 11.538% 0);filter:url(#native-navy)';host.prepend(nativeCanvas);nativeRuntime=new rive.Rive({buffer:bytes.buffer,canvas:nativeCanvas,autoplay:true,autoBind:true,stateMachine:'Main',layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.Center}),onLoad:()=>{nativeRuntime.resizeDrawingSurfaceToCanvas(2);nativeLoaded=true;host.dataset.riveAnimations=JSON.stringify(nativeRuntime.animationNames);host.dataset.riveStates=JSON.stringify(nativeRuntime.stateMachineNames);window.addEventListener('resize',()=>nativeRuntime.resizeDrawingSurfaceToCanvas(2));}});}).catch(()=>{});};document.head.append(loader);}
 })();
