@@ -11,11 +11,11 @@ let nativeReady=false,nativeCanvas=null,nativeLast=0;
 let loaded=false,paused=reduced,active=-1,previous=-1,clock=0,last=0,pointer={x:500,y:450,inside:false},target=2,guide=.5;
 const levels=[0,0,0,0,0],bursts=[];
 const status=document.getElementById('art-status'),toggle=document.getElementById('motion-toggle');
-function setActive(i){if(active!==i){active=i;if(i>=0){status.textContent=names[i];if(!paused)for(let j=0;j<9;j++)bursts.push({i,age:j*.035,seed:j});}else status.textContent='';}target=i>=0?i:target;}
+function setActive(i){if(active!==i){active=i;if(i>=0){status.textContent=names[i];}else status.textContent='';}target=i>=0?i:target;}
 function position(e){let r=canvas.getBoundingClientRect();pointer={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,inside:true};target=anchors.reduce((best,v,i)=>Math.abs(v-pointer.x)<Math.abs(anchors[best]-pointer.x)?i:best,0);guide=Math.max(0,Math.min(1,(pointer.y-110)/400));setActive(pointer.y<125?target:-1);}
 host.addEventListener('pointermove',position);host.addEventListener('pointerleave',()=>{pointer.inside=false;setActive(-1)});
 canvas.addEventListener('pointerdown',e=>{position(e);canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(()=>setActive(-1),1000)});
-host.querySelectorAll('[data-musician]').forEach(b=>{let i=Number(b.dataset.musician);b.addEventListener('pointerenter',()=>setActive(i));b.addEventListener('pointermove',e=>{position(e);setActive(i)});b.addEventListener('pointerdown',e=>{position(e);setActive(i)});b.addEventListener('click',()=>setActive(i));b.addEventListener('focus',()=>setActive(i));b.addEventListener('blur',()=>setActive(-1));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setActive(i);for(let j=0;j<8;j++)bursts.push({i,age:j*.04,seed:j})}})});
+host.querySelectorAll('[data-musician]').forEach(b=>{let i=Number(b.dataset.musician);b.addEventListener('pointerenter',()=>setActive(i));b.addEventListener('pointermove',e=>{position(e);setActive(i)});b.addEventListener('pointerdown',e=>{position(e);setActive(i)});b.addEventListener('click',()=>setActive(i));b.addEventListener('focus',()=>setActive(i));b.addEventListener('blur',()=>setActive(-1));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setActive(i);}})});
 function updateToggle(){toggle.textContent=paused?'Resume motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));}
 toggle.onclick=()=>{paused=!paused;updateToggle()};updateToggle();
 document.getElementById('reset-flow').onclick=()=>{pointer.inside=false;target=2;guide=.5;bursts.length=0;setActive(-1)};
@@ -40,12 +40,12 @@ function draw(ms){requestAnimationFrame(draw);let dt=Math.min(.045,(ms-last)/100
 if(nativeReady&&!paused&&ms-nativeLast>90){nativeLast=ms;try{let nx=nativeCanvas.getContext('2d'),corner=nx.getImageData(4,4,1,1).data,center=nx.getImageData(500,500,1,1).data;if((corner[0]+corner[1]+corner[2]>500||corner[3]===0)&&center[3]>100&&center[0]+center[1]+center[2]<650)prepare(nativeCanvas);}catch(e){nativeReady=false}}
 ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0);
 ctx.fillStyle='#fff';ctx.fillRect(0,0,W,116);
-regions.forEach(([a,b],i)=>{levels[i]+=(Number(active===i)-levels[i])*Math.min(1,dt*9);let n=levels[i],t=clock,f=[7,3.2,4.7,2.2,1.6][i],rot=paused?0:Math.sin(t*f+i)*[.018,.025,.012,.03,.02][i]*n;
-ctx.save();ctx.translate(anchors[i],116);ctx.rotate(rot);let sy=paused?1:1+n*.018*Math.sin(t*f*2);ctx.scale(1,sy);ctx.drawImage(base,a,18,b-a,98,a-anchors[i],-98,b-a,98);ctx.restore();
-if(n>.02){glyph(i,anchors[i]-45,45,8+n*7,n*.65);glyph(i,anchors[i]+48,72,5+n*5,n*.5);}
+regions.forEach(([a,b],i)=>{levels[i]+=(Number(active===i)-levels[i])*Math.min(1,dt*4);let n=levels[i],t=clock,f=[2.2,1.5,1.8,1.2,1.0][i],rot=paused?0:Math.sin(t*f+i)*[.008,.01,.006,.012,.008][i]*n;
+ctx.save();ctx.translate(anchors[i],116);ctx.rotate(rot);let sy=paused?1:1+n*.004*Math.sin(t*f*2);ctx.scale(1,sy);ctx.drawImage(base,a,18,b-a,98,a-anchors[i],-98,b-a,98);ctx.restore();
+
 });
-if(pointer.inside){for(let i=0;i<5;i++){if(i!==target)continue;for(let j=0;j<9;j++){let t=(guide+(paused?0:clock*.17)+j/9)%1,xy=snap(...point(i,t));if(!xy)continue;ctx.beginPath();ctx.arc(xy[0],xy[1],3.4,0,Math.PI*2);ctx.fillStyle='rgba(68,135,202,'+(.25+.65*(1-j/10))+')';ctx.shadowColor='#8dc6f4';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;}}}
-if(!paused)for(let j=bursts.length-1;j>=0;j--){let b=bursts[j];b.age+=dt;if(b.age>1.3){bursts.splice(j,1);continue;}let a=b.seed*2.4,x=anchors[b.i]+Math.cos(a)*b.age*56,y=65+Math.sin(a)*b.age*40-b.age*22;glyph(b.i,x,y,4+b.age*4,(1-b.age/1.3)*.6);}
+if(pointer.inside){for(let i=0;i<5;i++){if(i!==target)continue;for(let j=0;j<3;j++){let t=(guide+(paused?0:clock*.08)+j/3)%1,xy=snap(...point(i,t));if(!xy)continue;ctx.beginPath();ctx.arc(xy[0],xy[1],2.2,0,Math.PI*2);ctx.fillStyle='rgba(68,135,202,'+(.25+.15*(1-j/3))+')';ctx.shadowColor='#8dc6f4';ctx.shadowBlur=2;ctx.fill();ctx.shadowBlur=0;}}}
+
 }
 requestAnimationFrame(draw);
 // Use the original Rive export for its native heartbeat. Pointer events stay on the interaction layer.
