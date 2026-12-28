@@ -20,6 +20,56 @@ toggle.addEventListener('click', () => {
   if (paused) animation.pause(); else animation.play('Main');
   updateButton();
 });
+
+const instruments = ['drummer', 'guitarist', 'violinist', 'horn', 'cellist'];
+// Hit testing only: all drawing and instrument motion remain inside Rive.
+const branches = [
+  [[132,84],[165,248],[230,215],[459,249]],
+  [[312,84],[380,243],[375,165],[486,242]],
+  [[498,84],[590,155],[580,202],[540,240]],
+  [[685,84],[810,220],[637,195],[626,330]],
+  [[871,84],[1020,275],[800,290],[626,345]]
+].map(points => Array.from({length: 61}, (_, n) => {
+  const t = n / 60, u = 1 - t;
+  return [0,1].map(axis => u*u*u*points[0][axis] +
+    3*u*u*t*points[1][axis] + 3*u*t*t*points[2][axis] + t*t*t*points[3][axis]);
+}));
+let selectedBranch = -1;
+function playInstrument(index) {
+  if (paused || !animation?.viewModelInstance) return;
+  const trigger = animation.viewModelInstance.trigger('play_' + instruments[index]);
+  if (trigger) {
+    trigger.trigger();
+    host.dataset.flow = instruments[index];
+  }
+}
+host.addEventListener('pointermove', event => {
+  if (paused) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * 1000 / rect.width;
+  const y = (event.clientY - rect.top) * 780 / rect.height;
+  // Native listeners handle hovering directly over the drawings.
+  if (y < 135 || y > 350) { selectedBranch = -1; return; }
+  let nearest = -1, distance = 24 * 24;
+  branches.forEach((points, index) => points.forEach(([px, py]) => {
+    const d = (x-px)*(x-px) + (y-py)*(y-py);
+    if (d < distance) { nearest = index; distance = d; }
+  }));
+  if (nearest !== selectedBranch) {
+    selectedBranch = nearest;
+    if (nearest >= 0) playInstrument(nearest);
+  }
+});
+host.addEventListener('pointerleave', () => { selectedBranch = -1; delete host.dataset.flow; });
+canvas.tabIndex = 0;
+canvas.addEventListener('keydown', event => {
+  const index = Number(event.key) - 1;
+  if (index >= 0 && index < instruments.length) {
+    event.preventDefault();
+    playInstrument(index);
+  }
+});
+
 function fail() {
   host.dataset.animation = 'unavailable';
   status.textContent = 'Animation could not load.';
@@ -54,5 +104,5 @@ loader.onload = async () => {
   } catch (error) { fail(); }
 };
 document.head.append(loader);
-window.addEventListener('pagehide', () => animation?.cleanup(), {once: true});
+
 })();
