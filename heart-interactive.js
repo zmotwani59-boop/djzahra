@@ -22,7 +22,7 @@ const ends=[[480,365],[507,354],[537,355],[585,397],[607,407]];
 const mids=[[[190,260],[425,220]],[[365,250],[464,240]],[[585,230],[570,275]],[[835,245],[600,275]],[[1000,280],[730,330]]];
 function point(i,t){let a=[anchors[i],112],b=mids[i][0],c=mids[i][1],d=ends[i],u=1-t;return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]];}
 let pixels;
-function snap(x,y){if(!pixels)return [x,y];let best=Infinity,out=[x,y];for(let dy=-18;dy<=18;dy+=2)for(let dx=-18;dx<=18;dx+=2){let xx=Math.round(x+dx),yy=Math.round(y+dy);if(xx<0||xx>=W||yy<118||yy>=430)continue;let p=(yy*W+xx)*4,l=pixels[p]+pixels[p+1]+pixels[p+2],score=dx*dx+dy*dy;if(l<610&&score<best){best=score;out=[xx,yy]}}return out}
+function snap(x,y){if(!pixels)return [x,y];let best=Infinity,out=[x,y];for(let dy=-18;dy<=18;dy+=2)for(let dx=-18;dx<=18;dx+=2){let xx=Math.round(x+dx),yy=Math.round(y+dy);if(xx<0||xx>=W||yy<118||yy>=430)continue;let p=(yy*W+xx)*4,l=pixels[p]+pixels[p+1]+pixels[p+2],score=dx*dx+dy*dy;if(l<610&&score<best){best=score;out=[xx,yy]}}return best===Infinity?null:out}
 image.onload=()=>{bx.drawImage(image,0,0,W,H);let im=bx.getImageData(0,0,W,H),p=im.data;const sample=(x,y)=>{let i=(y*W+x)*4;return [p[i],p[i+1],p[i+2]]};let corners=[sample(3,3),sample(996,3),sample(3,776),sample(996,776)];
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=(y*W+x)*4,u=x/(W-1),v=y/(H-1),out=[];for(let c=0;c<3;c++){let bg=(corners[0][c]*(1-u)+corners[1][c]*u)*(1-v)+(corners[2][c]*(1-u)+corners[3][c]*u)*v;out[c]=Math.min(255,p[i+c]/Math.max(bg,1)*255)}let l=.213*out[0]+.715*out[1]+.072*out[2],ink=Math.max(0,(248-l)/248);p[i]=255-235*ink;p[i+1]=255-210*ink;p[i+2]=255-175*ink;p[i+3]=255;}
 bx.putImageData(im,0,0);bx.fillStyle='#fff';bx.fillRect(0,690,W,90);
@@ -41,7 +41,7 @@ regions.forEach(([a,b],i)=>{levels[i]+=(Number(active===i)-levels[i])*Math.min(1
 ctx.save();ctx.translate(anchors[i],116);ctx.rotate(rot);let sy=paused?1:1+n*.018*Math.sin(t*f*2);ctx.scale(1,sy);ctx.drawImage(base,a,18,b-a,98,a-anchors[i],-98,b-a,98);ctx.restore();
 if(n>.02){glyph(i,anchors[i]-45,45,8+n*7,n*.65);glyph(i,anchors[i]+48,72,5+n*5,n*.5);}
 });
-if(pointer.inside){for(let i=0;i<5;i++){if(i!==target)continue;for(let j=0;j<9;j++){let t=(guide+(paused?0:clock*.17)+j/9)%1,xy=snap(...point(i,t));ctx.beginPath();ctx.arc(xy[0],xy[1],2.8,0,Math.PI*2);ctx.fillStyle='rgba(68,135,202,'+(.25+.65*(1-j/10))+')';ctx.shadowColor='#8dc6f4';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;}}}
+if(pointer.inside){for(let i=0;i<5;i++){if(i!==target)continue;for(let j=0;j<9;j++){let t=(guide+(paused?0:clock*.17)+j/9)%1,xy=snap(...point(i,t));if(!xy)continue;ctx.beginPath();ctx.arc(xy[0],xy[1],3.4,0,Math.PI*2);ctx.fillStyle='rgba(68,135,202,'+(.25+.65*(1-j/10))+')';ctx.shadowColor='#8dc6f4';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;}}}
 if(!paused)for(let j=bursts.length-1;j>=0;j--){let b=bursts[j];b.age+=dt;if(b.age>1.3){bursts.splice(j,1);continue;}let a=b.seed*2.4,x=anchors[b.i]+Math.cos(a)*b.age*56,y=65+Math.sin(a)*b.age*40-b.age*22;glyph(b.i,x,y,4+b.age*4,(1-b.age/1.3)*.6);}
 }
 requestAnimationFrame(draw);
